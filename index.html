@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Lowlight</title>
+<meta name="claude:search" content="Lowlight, a sleep and meditation app for the phone. Pick a guided Yoga Nidra, body scan or breathing session read by a real person, add a soft background sound such as rain or ocean, and press play; everything fades out and stops by itself. Warm dark night look with illustrated hills and a moon. Similar in kind to Headspace or Calm.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d0f16"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lowlight">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/180.png"><link rel="icon" href="icons/192.png">
+<style>
+@font-face{font-family:Nunito;src:url(fonts/nunito-latin-wght-normal.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+#off{background:var(--up);border-radius:20px;padding:18px 18px 20px;margin-top:24px}#off p{margin-top:6px;color:var(--soft)}#off .big{margin-top:16px}
+#off progress{display:block;width:100%;height:8px;margin-top:16px;appearance:none;-webkit-appearance:none;border:0;border-radius:4px;overflow:hidden;background:var(--up2)}#off progress::-webkit-progress-bar{background:var(--up2)}#off progress::-webkit-progress-value{background:var(--hot)}#off progress::-moz-progress-bar{background:var(--hot)}
+:root{color-scheme:dark;--bg:#1d0f16;--up:#2e1821;--up2:#43232d;--ink:#ffe9dc;--soft:#d3aba3;--hot:#ff9d7a;--on:#34131a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}html{scroll-padding-bottom:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,ui-rounded,"SF Pro Rounded",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:36px;line-height:1.08;font-weight:800;text-wrap:balance}h2{font-size:22px;line-height:1.2;font-weight:800}h3{font-size:17px;line-height:1.25;font-weight:800}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:start;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+a{color:var(--hot)}small{font-size:14px;color:var(--soft)}
+svg{display:block}[hidden]{display:none!important}
+main{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+.in{max-width:760px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+#hero{position:relative;height:min(58vh,520px);min-height:400px;overflow:hidden}
+#hero>svg{position:absolute;inset:0;width:100%;height:100%}
+#hero .in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-top:calc(28px + env(safe-area-inset-top,0px));padding-bottom:22px}
+.go{display:flex;align-items:center;gap:16px;width:100%}
+.disc{flex:none;width:72px;height:72px;border-radius:50%;background:var(--hot);color:var(--on);display:grid;place-items:center}
+.go b{display:block;font-size:20px;line-height:1.2;font-weight:800}
+section{padding-top:32px}
+.rows{display:grid;gap:10px;margin-top:14px}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--up);border-radius:20px;padding:10px 6px 10px 10px}
+.row>button.main{display:contents}
+.pic{width:64px;height:64px;border-radius:14px;overflow:hidden}.pic svg{width:100%;height:100%}
+.row small{display:block;line-height:1.35;margin-top:2px}
+.fav{width:44px;height:44px;display:grid;place-items:center;color:var(--soft)}.fav[aria-pressed=true]{color:var(--hot)}.fav[aria-pressed=true] path{fill:currentColor}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{min-height:44px;padding:0 16px;border-radius:22px;background:var(--up)}
+.chips button[aria-pressed=true]{background:var(--hot);color:var(--on);font-weight:800}
+.top{padding-top:calc(32px + env(safe-area-inset-top,0px))}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.tiles button{background:var(--up);border-radius:20px;overflow:hidden;font-weight:800}.tiles svg{width:100%;height:96px}.tiles span{display:block;padding:10px 14px 14px}
+.tiles button[aria-pressed=true]{background:var(--hot);color:var(--on)}
+.big{display:block;width:100%;min-height:56px;border-radius:28px;background:var(--hot);color:var(--on);font-weight:800;font-size:18px;text-align:center;margin-top:24px}
+nav{position:fixed;inset:auto 0 0;background:#150a10;padding-bottom:env(safe-area-inset-bottom,0px);z-index:2}
+nav div{max-width:520px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr)}
+nav a{display:grid;justify-items:center;align-content:center;gap:2px;min-height:64px;color:var(--soft);text-decoration:none;font-size:14px}nav a[aria-current]{color:var(--hot);font-weight:800}
+#pl{position:fixed;inset:0;z-index:5;background:var(--bg);display:flex;flex-direction:column;overflow-y:auto}
+#art{position:relative;flex:1 1 40%;min-height:210px;overflow:hidden}#art>svg{position:absolute;inset:0;width:100%;height:100%}
+#x{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:16px;width:48px;height:48px;border-radius:50%;background:#1d0f16b8;display:grid;place-items:center}
+#orb{position:absolute;left:50%;top:50%;width:190px;height:190px;margin:-95px;border-radius:50%;background:#ffc6a8;display:grid;place-items:center;color:var(--on);font-weight:800;font-size:20px;transform:scale(.45)}#orb span{display:block}
+#ctl{flex:none;width:100%;max-width:560px;margin:auto;padding:22px 24px calc(20px + env(safe-area-inset-bottom,0px))}
+#ctl .by{margin-top:4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;--p:0%}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--hot) var(--p),var(--up2) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--ink)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--up2)}input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--hot)}
+.t{display:flex;justify-content:space-between;margin-top:-8px;font-variant-numeric:tabular-nums}
+.keys{display:flex;justify-content:center;align-items:center;gap:28px;margin:10px 0 18px}
+.keys button{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--up)}.keys .disc{width:80px;height:80px;background:var(--hot)}
+.set{display:block;margin-top:12px}.scroll{display:flex;gap:8px;overflow-x:auto;margin:6px -24px 0;padding:2px 24px 6px;scrollbar-width:none}.scroll button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:var(--up)}.scroll button[aria-pressed=true]{background:var(--ink);color:var(--on);font-weight:800}
+#lv{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin-top:4px}
+#dark{position:fixed;inset:0;z-index:9;background:#000;width:100%;display:grid;place-items:end center;padding-bottom:calc(48px + env(safe-area-inset-bottom,0px));color:#4a2f2c;text-align:center}
+#msg{color:var(--hot);min-height:24px}
+.cred p{margin-top:12px;color:var(--soft)}
+@media(max-height:700px){#art{min-height:130px}.keys{margin:4px 0 8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main>
+<div id="tonight">
+ <div id="hero"><div class="in"><div><h1 id="hi">Good evening</h1><p id="sub">Press play, put your phone down.</p></div><button class="go" id="start"></button></div></div>
+ <div class="in"><div id="off" role="status" hidden></div><section><h2>What does tonight need?</h2><div class="rows" id="needs"></div></section></div>
+</div>
+<div id="library" class="in" hidden>
+ <h1 class="top">Sessions</h1><div class="chips" id="filt"></div><div class="rows" id="list"></div>
+ <section class="cred" id="cred"><h2>Voices and recordings</h2></section>
+</div>
+<div id="sounds" class="in" hidden>
+ <h1 class="top">Just sound</h1><p><small>No voice. It fades out at the time you choose.</small></p>
+ <div class="tiles" id="tiles"></div><section><h2>Stop after</h2><div class="chips" id="mins"></div></section><button class="big" id="play2">Play</button>
+</div>
+</main>
+<nav aria-label="Main"><div id="nav"></div></nav>
+<div id="pl" role="dialog" aria-modal="true" aria-labelledby="ttl" hidden>
+ <div id="art"><div id="pic"></div><div id="orb"><span></span></div><button id="x" aria-label="Stop and close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+ <div id="ctl"><h2 id="ttl"></h2><p class="by"><small id="by"></small></p><p id="msg" role="status"></p>
+ <input type="range" id="pos" min="0" max="1000" value="0" aria-label="Position"><div class="t"><small id="t1">0:00</small><small id="t2"></small></div>
+ <div class="keys"><button id="bk" aria-label="Back 15 seconds"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6v5h5M6.5 11a9 9 0 1 1-1 6"/></svg></button><button id="pp" class="disc" aria-label="Pause"></button><button id="fw" aria-label="Forward 15 seconds"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6v5h-5M21.500 11a9 9 0 1 0 1 6"/></svg></button></div>
+ <div id="opt"><div class="set" id="lenw"><small>Length</small><div class="scroll" id="len"></div></div>
+ <div class="set"><small>Background sound</small><div class="scroll" id="bg"></div></div>
+ <div id="lv"><label for="vol"><small>Sound level</small></label><input type="range" id="vol" min="1" max="10"></div>
+ <div class="set" id="aftw"><small>After the voice ends</small><div class="scroll" id="aft"></div></div></div>
+ </div></div>
+<button id="dark" hidden>Tap to show the controls</button>
+<audio id="A" playsinline></audio><audio id="B" playsinline></audio>
+<script src="sessions.js"></script>
+<script src="mp3.js"></script>
+<script src="app.js"></script>
+<script src="offline.js"></script>
+</body></html>
